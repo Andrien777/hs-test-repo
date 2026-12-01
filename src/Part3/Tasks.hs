@@ -37,7 +37,10 @@ charToDig '8' = 8
 charToDig '9' = 9
 
 mostFreq :: [Int] -> Int
-mostFreq lst = charToDig . fst . head . sorter (\(a, b) -> \(c, d) -> b < d) $ counter (concatMap show lst) [('0', 0), ('1', 0), ('2', 0), ('3', 0), ('4', 0), ('5', 0), ('6', 0), ('7', 0), ('8', 0), ('9', 0)]
+mostFreq lst =
+  charToDig . fst . head . sorter (\(a, b) -> \(c, d) -> b < d) $ counter (concatMap show lst) init
+  where
+    init = [('0', 0), ('1', 0), ('2', 0), ('3', 0), ('4', 0), ('5', 0), ('6', 0), ('7', 0), ('8', 0), ('9', 0)]
 
 -- Дан список lst. Вернуть список элементов из lst без повторений, порядок может быть произвольным.
 uniq :: (Eq a) => [a] -> [a]
