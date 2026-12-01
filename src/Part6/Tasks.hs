@@ -3,6 +3,7 @@
 module Part6.Tasks where
 
 import qualified Data.Map as Map
+import Data.Maybe (fromJust, isJust)
 import Util (notImplementedYet)
 
 dropAt :: Int -> [a] -> [a]
@@ -55,13 +56,6 @@ instance Matrix [[Int]] where
   eye w = [[if i == j then 1 else 0 | j <- [0 .. w - 1]] | i <- [0 .. w - 1]]
   zero w h = replicate h (replicate w 0)
 
-unwrapMaybe :: Maybe a -> a
-unwrapMaybe (Just x) = x
-
-isJust :: Maybe a -> Bool
-isJust (Just _) = True
-isJust Nothing = False
-
 instance Matrix (SparseMatrix Int) where
   transpose (SparseMatrix w h elem) = SparseMatrix h w (Map.fromList $ map (\((i, j), val) -> ((j, i), val)) $ Map.toList elem)
   at (SparseMatrix w h elem) i j = case (Map.lookup (i, j) elem) of
@@ -76,7 +70,7 @@ instance Matrix (SparseMatrix Int) where
     SparseMatrix w2 h1 $
       Map.filter (/= 0) $
         Map.fromListWith (+) $
-          concatMap (\((i1, j1), val1) -> (map unwrapMaybe (filter isJust $ map (\((i2, j2), val2) -> if j1 == i2 then Just ((i1, j2), val1 * val2) else Nothing) $ Map.toList elem2))) $
+          concatMap (\((i1, j1), val1) -> (map fromJust (filter isJust $ map (\((i2, j2), val2) -> if j1 == i2 then Just ((i1, j2), val1 * val2) else Nothing) $ Map.toList elem2))) $
             Map.toList elem1
   eye w = SparseMatrix w w $ Map.fromList [((i, i), 1) | i <- [0 .. w - 1]]
   zero w h = SparseMatrix w h Map.empty
